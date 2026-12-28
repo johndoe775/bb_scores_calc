@@ -43,7 +43,8 @@
     }
 
     .global-mode {
-      width: min(420px, 100%);
+      --accent: var(--team-a);
+      width: min(520px, 100%);
       margin: 0 auto 20px;
       padding: 10px;
       border: 1px solid var(--panel-border);
@@ -57,6 +58,13 @@
       color: var(--muted);
       text-align: center;
       font-size: 0.875rem;
+    }
+
+    .global-mode-help {
+      margin: 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.8rem;
     }
 
     .teams {
@@ -244,11 +252,12 @@
   <main class="app">
     <h1>Basketball Score Counter</h1>
     <div class="global-mode">
-      <span class="global-mode-label">Universal scoring mode</span>
-      <div class="mode" aria-label="Scoring mode for both teams">
-        <button class="mode-button active" type="button" data-mode="12">1 / 2</button>
-        <button class="mode-button" type="button" data-mode="23">2 / 3</button>
+      <span class="global-mode-label">Scoring buttons for both teams</span>
+      <div class="mode" role="group" aria-label="Choose scoring points">
+        <button class="mode-button active" type="button" data-mode="12" aria-pressed="true">1-point &amp; 2-point</button>
+        <button class="mode-button" type="button" data-mode="23" aria-pressed="false">2-point &amp; 3-point</button>
       </div>
+      <p class="global-mode-help">Choose which point buttons appear for each team.</p>
     </div>
     <section class="teams" aria-label="Basketball teams">
       <article class="team team-a" data-team="A">
@@ -299,6 +308,7 @@
 
         document.querySelectorAll(".global-mode .mode-button").forEach((button) => {
           button.classList.toggle("active", button === modeButton);
+          button.setAttribute("aria-pressed", String(button === modeButton));
         });
 
         document.querySelectorAll(".team").forEach((teamElement) => {
